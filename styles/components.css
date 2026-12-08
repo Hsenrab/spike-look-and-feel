@@ -186,7 +186,13 @@
   background: var(--surface);
 }
 
+.dialog:modal {
+  overscroll-behavior: contain;
+}
+
 .dialog::backdrop {
   background: var(--text);
   opacity: 0.5;
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
