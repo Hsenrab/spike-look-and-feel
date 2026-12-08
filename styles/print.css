@@ -22,8 +22,11 @@
   }
 
   .page {
+    inline-size: 100%;
+    min-inline-size: 0;
     max-inline-size: none;
     padding: 0;
+    overflow-wrap: anywhere;
   }
 
   .page + .page {
@@ -37,8 +40,15 @@
 
   .page main,
   .print-content {
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-3);
     padding-block: var(--space-3);
+  }
+
+  .page main > *,
+  .print-content > * {
+    min-inline-size: 0;
+    max-inline-size: 100%;
   }
 
   .metrics {
@@ -88,6 +98,10 @@
 
   .table-scroll {
     overflow: visible;
+  }
+
+  .compact-table {
+    table-layout: fixed;
   }
 
   input,
