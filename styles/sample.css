@@ -1,0 +1,141 @@
+:root {
+  --sample-sage: #e5eddf;
+  --sample-sand: #f3e7d3;
+  --sample-rose: #f3e1dd;
+  --sample-sky: #e1eaf2;
+  --sample-lilac: #ebe4f1;
+  --sample-oat: #ece9da;
+}
+
+.page {
+  max-inline-size: var(--content-width);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+.page main,
+.print-content {
+  display: grid;
+  gap: var(--space-5);
+  padding-block: var(--space-5);
+}
+
+.intro p,
+.metric p,
+.page-footer {
+  color: var(--muted);
+}
+
+.eyebrow {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.intro h1 {
+  margin-block-end: var(--space-2);
+}
+
+.print-content > .intro h2 {
+  font-size: var(--text-xl);
+  margin-block-end: var(--space-2);
+}
+
+.intro p:last-child,
+.card > :last-child {
+  margin-block-end: 0;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.metric h3 {
+  margin-block-end: var(--space-2);
+}
+
+.metric strong {
+  font-size: var(--text-xl);
+  color: var(--text);
+}
+
+.metric p {
+  font-size: var(--text-sm);
+}
+
+.metric .progress {
+  margin-block-end: var(--space-2);
+}
+
+.metric--sage { background: var(--sample-sage); }
+.metric--sand { background: var(--sample-sand); }
+.metric--rose { background: var(--sample-rose); }
+.metric--sky { background: var(--sample-sky); }
+.metric--lilac { background: var(--sample-lilac); }
+.metric--oat { background: var(--sample-oat); }
+
+.section-heading,
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+}
+
+.section-heading {
+  justify-content: space-between;
+  margin-block-end: var(--space-3);
+}
+
+.section-heading h2 {
+  margin: 0;
+}
+
+.columns,
+.notices {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.page-footer {
+  padding-block: var(--space-4);
+  border-block-start: var(--line) solid var(--border);
+  font-size: var(--text-sm);
+}
+
+.skip-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--tap);
+  padding: var(--space-2);
+}
+
+.skip-link:not(:focus) {
+  position: absolute;
+  clip-path: inset(50%);
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+}
+
+.print-intro {
+  max-inline-size: var(--content-width);
+  margin: var(--space-5) auto;
+  padding-inline: var(--space-4);
+}
+
+@media (min-width: 44rem) {
+  .metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+}
